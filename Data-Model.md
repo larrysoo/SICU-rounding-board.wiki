@@ -18,7 +18,9 @@
 - `renal.snapshots[]`：含 `is24h`（absent ⇒ true）；`drainages[]`
 - `nutr`：`nrs / rq / target_kcal / target_protein / feedings[] / gi / glucose / bowel / insulin / support / plan`
 - feeding：`{id,route,formula,active,note,kcal,protein,rate,feed_mode,bolus_vol,bolus_freq,en_preset_id,pn_type,pn_preset_id,volume_ml}`
-- `heme.transfusions[]`：`{id,time,product:'PRBC'|'Plt'|'FFP'|'Cryo'|'WBC',units,note}`
+- `heme.transfusions[]`：`{id,time,product:'PRBC'|'Plt'|'FFP'|'Cryo'|'WBC'|'WB',units,note}`
+- `heme.monitor.fib`：fibrinogen mg/dL
+- `abg.panels[]`：FiO₂ 欄位 `fio2` 由 Resp 推得，`fio2_src:'resp'`、`fio2_at`（來源時間）、`fio2_legacy`（舊手動值後備）。連動在 `sv()` 與 `mg()` 執行，冪等（不會造成同步 churn）
 - `dy[oid].meds[]`（除 Inf 外每個器官）：`{id,name,route,start,stop,note,active,snapshots:[{id,time,dose}]}`；route ∈ PO/IV/IM/SC/Inhalation；start/stop 是 `HH:MM`
 - Neuro snapshot：`cpot_face/body/muscle/vent`（0–2）
 - `spec_check:{itemId:bool}`：專科每日 checklist

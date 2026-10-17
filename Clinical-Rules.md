@@ -14,9 +14,13 @@ balance          = effective intake − UO − active drains − CRRT UF − sto
 - \* 輸血只在 massive 日計入（見下）
 
 ## Transfusion / MTP
-- 當日 PRBC ≥ 10 units → 自動標記 massive，可手動覆寫（Count / Don't count / auto）
-- Massive 日估算體積進 intake：PRBC 300 · FFP 250 · Plt 250 · Cryo 15 · WBC 300 mL／單位
+- 產品：PRBC · Platelets · FFP · Cryoprecipitate · WBC · **Whole blood (WB)**（v15.10）
+- 當日紅血球單位（**PRBC + WB**）≥ 10 → 自動標記 massive，可手動覆寫（Count / Don't count / auto）
+- Massive 日估算體積進 intake：PRBC 300 · FFP 250 · Plt 250 · Cryo 15 · WBC 300 · **WB 250**（台灣 1U 全血）mL／單位
 - 顯示整個 ICU stay 的各產品累積量
+
+## Coagulation
+- **Fibrinogen**（v15.10，mg/dL）：參考 200–400；**< 150 標紅**，150–199 或 > 400 為警示色。出現在 Heme 監測、Hematology trend、每日列印與文字匯出。
 
 ## Hemodynamics
 - **VIS** 只計 `active` 的藥物（停掉的升壓劑不灌分數，board 同步）
@@ -29,6 +33,14 @@ balance          = effective intake − UO − active drains − CRRT UF − sto
 
 ## Acid-base
 6-step：Winters、AG、Δ/Δ、P/F、A-a
+
+**ABG 的 FiO₂ 不再手動輸入**（v15.10），一律由 Resp 推得，供 P/F、SOFA-2 使用（`respFiAt` / `abgLinkFiO2`）：
+1. 當天、ABG 時間當下或之前最近一筆 Resp snapshot 的 FiO₂
+2. 當天沒有任何 FiO₂ snapshot、只有 monitor 值 → 用當天 monitor
+3. 前一天最後一筆（或前一天 monitor）
+4. 當天 ABG 時間之後的第一筆
+
+舊資料中手動輸入過 FiO₂ 的 panel 保持原值；一旦被編輯就改為由 Resp 連動（舊值留作 `fio2_legacy` 後備）。改 Resp 的 FiO₂，下次存檔時所有連動的 ABG 會跟著更新。
 
 ## Renal
 KDIGO staging（Cr 對 baseline、UO mL/kg/h）；RRT：CRRT / HD / SLED
