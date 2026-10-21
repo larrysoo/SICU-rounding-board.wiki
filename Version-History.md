@@ -52,6 +52,7 @@
 | 15.8.1 | Oxygen consult |
 | 15.9.0 | Pinsky physiology |
 | 15.9.2 | Sheet 修正、conflict-safe sync |
+| 15.10.1 | GCS-T 修正（V 不計分，E1 VT M1 = 2T）；勾選框改為 Intubated / Tracheostomy |
 | 15.10.0 | Whole blood（計入 MTP）、Fibrinogen、ABG FiO₂ 改由 Resp 連動；第一個走 GitHub Flow 的版本 |
 
 > v15.6.4 之後只有 commit 標題，細節待補。從現在起由 PR 描述自動留下紀錄。

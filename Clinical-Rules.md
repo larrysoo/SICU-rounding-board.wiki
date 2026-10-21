@@ -49,7 +49,9 @@ KDIGO staging（Cr 對 baseline、UO mL/kg/h）；RRT：CRRT / HD / SLED
 **SOFA-2**（Ranzani et al., JAMA 2025;334:2090-103, doi:10.1001/jama.2025.20516）：6 系統各 0–4，總分 0–24，切點依原文 Table 2。
 
 ## Neuro
-- GCS（含 Intubated → GCS-T）、RASS
+- GCS、RASS
+- **GCS-T**（v15.10.1 修正）：勾選「Intubated / Tracheostomy」時 V 不計分，總分 = **E + M**，標示 T（E1 VT M1 = **2T**，範圍 2T–10T）。共用函式 `gcsTotal()`。顏色分級沿用舊門檻（T 分數 +1 後比較 ≤8 紅、≤12 黃）。
+- **SOFA-2 腦部分數維持原算法**（插管時 V 以 1 計，即 E + 1 + M），見 `sofaBrain()`；這是刻意保留，改動需另開 clinical-logic issue
 - **CPOT**：4 項各 0–2，總分 0–8，需 4 項齊全，**≥ 3 標紅**；`0` 是有效分數。第 4 項隨 Intubated 切換「Ventilator compliance ↔ Vocalization」，只改文字不改分數。
 
 ## Nutrition
