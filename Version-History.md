@@ -52,6 +52,7 @@
 | 15.8.1 | Oxygen consult |
 | 15.9.0 | Pinsky physiology |
 | 15.9.2 | Sheet 修正、conflict-safe sync |
+| 15.11.1 | SOAP 匯出：S、O、A、P 四段分開；P 依 A 的問題編號對應列出 plan（#10） |
 | 15.11.0 | Sheet 文字匯出新增「SOAP (EMR)」分頁：S = events、O = 器官系統、A/P = 依問題（由記錄資料與未完成 plan 產生，不推論診斷）（#9） |
 | 15.10.1 | GCS-T 修正（V 不計分，E1 VT M1 = 2T）；勾選框改為 Intubated / Tracheostomy |
 | 15.10.0 | Whole blood（計入 MTP）、Fibrinogen、ABG FiO₂ 改由 Resp 連動；第一個走 GitHub Flow 的版本 |
