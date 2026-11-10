@@ -65,6 +65,18 @@ KDIGO staging（Cr 對 baseline、UO mL/kg/h）；RRT：CRRT / HD / SLED
 - 抗生素名稱 preset 庫；未知名稱以 Damerau-Levenshtein 相似度 **≥ 0.75** 提示「Did you mean…」（0.72 會讓 Tigecycline 誤指 Minocycline）
 - **劑量故意不預填**（猜測劑量有風險），由第一次輸入學習
 
+## PharmD review（v15.12.0）
+- **篩檢、不給劑量**：規則以一般藥理撰寫，**不收錄任何受版權保護手冊的內容**（repo 公開）。完整劑量審核走 consult block → Claude（icu-pharmd skill）
+- 藥名比對：字典列（學名 + 台灣商品名）；多列命中時重疊取最長 span（Ampicillin/sulbactam → 組合列；Tramadol/acetaminophen → 兩者皆取）。吸入 / 外用 / flush / lock、口服或灌腸 vancomycin 不套用全身規則
+- CrCl：Cockcroft-Gault（Cr mg/dL，女性 ×0.85）；有身高時 ABW < IBW 用 ABW、≤ 120% IBW 用 IBW（Devine）、> 120% 用 AdjBW = IBW + 0.4(ABW − IBW)
+- Cr 不穩定：KDIGO > 0 或與前一筆差 ≥ 0.3。上升 → CG 高估（窄治療指數藥取低檔，抗感染藥保留全劑量、48 h 再評估）；下降 → 可能低估；**3 天內停 RRT → 不可解讀**
+- CRRT：估計清除率 = 總 effluent (mL/h) ÷ 60，與各藥的 renal-review 閾值比較；HD / SLED 一律 HIGH（注意透析時機）
+- 新抗感染藥前 24–48 h 不減 loading / 首劑（aciclovir、hemato 類除外）
+- 檢驗值回看 2 天（K、Mg、QTc、Plt、肝功能…）；Mg < 1.0 視為 mmol/L × 2.43
+- 門檻：QTc ≥ 500、K < 3.5、Mg < 1.7 mg/dL、K ≥ 5.5、AST/ALT > 120、bili > 2、Plt < 50 / < 100、HIT = 較前 10 天最高值下降 ≥ 50%、linezolid ≥ 10 天（腎功能差 ≥ 5 天）、ARC = CrCl ≥ 130
+- 交互作用：MAOI（linezolid、methylene blue）+ 強 serotonergic = HIGH（+ fentanyl / ondansetron 只 info）；強 CYP3A4 抑制劑 + tacrolimus / ciclosporin / simvastatin / colchicine / DOAC / ticagrelor = HIGH；inducer + azole / DOAC / ticagrelor / CNI = HIGH；carbapenem + valproate = HIGH
+- 新欄位：身高（病人）、AST / ALT / Albumin（Heme）、QTc（Hemo）、CRRT total effluent（UF snapshot）；皆可空白，舊資料不需 migration
+
 ## Disposition
 - Ward / RCC / Expired / Terminal
 - ICU LOS = dischargeDate − admitDate + 1（含首尾）
