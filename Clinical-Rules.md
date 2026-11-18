@@ -11,6 +11,7 @@ balance          = effective intake − UO − active drains − CRRT UF − sto
 ```
 - **EN / PN 體積不計入 intake**（已含在手動 In 中，避免重複計算）
 - **`is24h` 只管累積值**：`snap24h()` 只取標記 24h 的 snapshot（latest-wins，不加總）。只有 shift 部分記錄的那天，在 24h 記錄出現前不進累積。當天畫面上的 balance 仍顯示最新值。
+- **引流與 CRRT UF 也有 `is24h`**（v15.13，absent ⇒ true）：同一天內多筆 entry 加總，但只加 24h entry（`drTotal` / `ufTotal`）。白天第二次查房記的量要取消勾選成 shift，否則會被隔天早上的 24h 數字再算一次。shift 只顯示（`drShift` / `ufShift`、「shift」標記），不進任何 balance。新 entry 預設跟著當天最後一筆 I/O snapshot 的 24h / shift。
 - \* 輸血只在 massive 日計入（見下）
 
 ## Transfusion / MTP
@@ -30,6 +31,7 @@ balance          = effective intake − UO − active drains − CRRT UF − sto
 ## Resp
 - Support：RA · NC · HFNC · NRM · FM · NIPPV · MV（MV 另有 8 種 mode）
 - P/F 對 PEEP 圖含 ARDS 嚴重度分帶
+- **設定延續**（v15.13，`respCarry`）：開新的一天時，以前一天最後的設定建一筆 00:00 的 carried snapshot。MV 帶 mode、FiO₂、PEEP、Vt、P-insp、RR；NIPPV 帶 FiO₂、PEEP、P-insp；其他只帶 support type + FiO₂。SpO₂ 不帶。拔管後要記得更新，否則會一直顯示 MV
 
 ## Acid-base
 6-step：Winters、AG、Δ/Δ、P/F、A-a

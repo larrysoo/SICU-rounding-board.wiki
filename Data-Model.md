@@ -16,6 +16,8 @@
 - `hemo.vasoactives[]`、`neuro.infusions[]`：`{…, active}`，absent ⇒ active
 - `hemo.mcs[]`：`{id,type,subtype,startDate,det,active,params,snapshots:[{id,time,params}]}`；`params` 是最新 snapshot 的鏡像（`mcSync`）
 - `renal.snapshots[]`：含 `is24h`（absent ⇒ true）；`drainages[]`
+- `renal.drainages[].snapshots[]`、`renal.uf.snapshots[]`：也含 `is24h`（v15.13，absent ⇒ true）
+- resp snapshot 可有 `carried:true`（`cfd` 延續的設定；編輯後移除）
 - `nutr`：`nrs / rq / target_kcal / target_protein / feedings[] / gi / glucose / bowel / insulin / support / plan`
 - feeding：`{id,route,formula,active,note,kcal,protein,rate,feed_mode,bolus_vol,bolus_freq,en_preset_id,pn_type,pn_preset_id,volume_ml}`
 - `heme.transfusions[]`：`{id,time,product:'PRBC'|'Plt'|'FFP'|'Cryo'|'WBC'|'WB',units,note}`
@@ -29,6 +31,7 @@
 - **Snapshot 模式**：一天內多次量測 → `snapshots[{id,time,…}]`，卡片顯示 latest-by-time。
 - **Active / Stopped**：⏹ Stop 保留歷史並可 ▶ 重新啟用；✕ Delete 才是永久刪除。
 - **Carry-forward（`cfd`）**：新的一天複製 active 項目；**每天會給新 id**（分析時要用名稱分組，不能用 id）。
+- **Preset id 是每台裝置隨機的**（`vsSeedDefaults` 用 `ud()`）。用藥只存 `presetId`、劑量即時算，所以跨裝置搬資料一定要重對 id：`impJSON` 用 `presetMerge()` + `remapPresetIds()`（v15.13）。
 - **`_` 開頭的 key 是 meta**（如 `values._abgRef`），`syncMon` 會略過。PouchDB 文件頂層不可用 `_` 自訂欄位，所以修改時間叫 `mtime`。
 
 ## Migration：`mg(p)`
