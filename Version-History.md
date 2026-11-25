@@ -52,6 +52,7 @@
 | 15.8.1 | Oxygen consult |
 | 15.9.0 | Pinsky physiology |
 | 15.9.2 | Sheet 修正、conflict-safe sync |
+| 15.14.0 | RRT 加 PD、med route 加 PR 塞劑、Event last 8 h ↔ 隔天 last 24 h 跨日同步、大便量加 shift（#16） |
 | 15.13.0 | JSON 匯入時重對 preset id（保留泡法 / 劑量）、Resp 設定延續到下一天、引流 / UF 的 shift entry 不進 24h I/O（#14） |
 | 15.12.0 | PharmD review：工具列 PharmD（警示數徽章）、app 內腎/肝/血毒性與交互作用篩檢、consult block 給 icu-pharmd skill；新增身高、AST/ALT/Alb、QTc、CRRT effluent（#12） |
 | 15.11.1 | SOAP 匯出：S、O、A、P 四段分開；P 依 A 的問題編號對應列出 plan（#10） |

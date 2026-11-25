@@ -17,6 +17,10 @@
 - `hemo.mcs[]`：`{id,type,subtype,startDate,det,active,params,snapshots:[{id,time,params}]}`；`params` 是最新 snapshot 的鏡像（`mcSync`）
 - `renal.snapshots[]`：含 `is24h`（absent ⇒ true）；`drainages[]`
 - `renal.drainages[].snapshots[]`、`renal.uf.snapshots[]`：也含 `is24h`（v15.13，absent ⇒ true）
+- `nutr.bowel.snapshots[]`：也含 `is24h`（v15.14，absent ⇒ true）
+- `events.e24[]` / `events.e8[]`：可有 `link`（v15.14），D 的 e8 與 D+1 的 e24 共用同一個值
+- `renal.dialysis`：`CRRT` / `HD` / `SLED` / `PD` / null
+- med `route` 新增 `PR (suppository)`
 - resp snapshot 可有 `carried:true`（`cfd` 延續的設定；編輯後移除）
 - `nutr`：`nrs / rq / target_kcal / target_protein / feedings[] / gi / glucose / bowel / insulin / support / plan`
 - feeding：`{id,route,formula,active,note,kcal,protein,rate,feed_mode,bolus_vol,bolus_freq,en_preset_id,pn_type,pn_preset_id,volume_ml}`
