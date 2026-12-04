@@ -28,6 +28,8 @@ balance          = effective intake − UO − active drains − CRRT UF − sto
 - ScvO₂ < 70% 標紅；CRT normal / abnormal
 - CI 監測方法：PA cath / PiCCO / FloTrac / ProAQT / ICON / Starling / Echo；PiCCO 另有 GEDI / EVLWI
 
+- **VNERi**（v15.15，Goury 2025 / 2026）= DAP / (NE µg/kg/min **bitartrate** × HR)，只在 NE 輸注時顯示。每個 hemo snapshot 的 DBP、HR 配上同時間（或之前最近）的 NE 劑量（`neDoseAt`，多條 NE 加總）。< 2.6 為 Low。
+- 鹽類：`S.neSalt`（`base` 預設 / `bitartrate`），base ×2 換成 bitartrate（1 mg base ≈ 2 mg bitartrate），否則 2.6 不能直接比。2.6 是單一 cohort 導出、未外部驗證，只當提示，不當觸發條件。
 ## Resp
 - Support：RA · NC · HFNC · NRM · FM · NIPPV · MV（MV 另有 8 種 mode）
 - P/F 對 PEEP 圖含 ARDS 嚴重度分帶

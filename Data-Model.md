@@ -17,6 +17,7 @@
 - `hemo.mcs[]`：`{id,type,subtype,startDate,det,active,params,snapshots:[{id,time,params}]}`；`params` 是最新 snapshot 的鏡像（`mcSync`）
 - `renal.snapshots[]`：含 `is24h`（absent ⇒ true）；`drainages[]`
 - `renal.drainages[].snapshots[]`、`renal.uf.snapshots[]`：也含 `is24h`（v15.13，absent ⇒ true）
+- `S.neSalt`：`base` / `bitartrate` / 未設定（= base）。存在 `meta:globals`，也在 JSON 匯出 / 匯入（v15.15，VNERi 用）
 - `nutr.bowel.snapshots[]`：也含 `is24h`（v15.14，absent ⇒ true）
 - `events.e24[]` / `events.e8[]`：可有 `link`（v15.14），D 的 e8 與 D+1 的 e24 共用同一個值
 - `renal.dialysis`：`CRRT` / `HD` / `SLED` / `PD` / null
